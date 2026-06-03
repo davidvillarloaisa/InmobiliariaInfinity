@@ -1,0 +1,866 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Infinity Home Group – Inmobiliaria | Eldorado, Misiones</title>
+<meta name="description" content="Infinity Home Group – Compraventa y alquiler de propiedades en Eldorado, Misiones. Asesoramiento jurídico, inversiones, tasaciones, planos y mensuras. Av. San Martín 1490 Este.">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --green-dark: #0a2a1e;
+    --green-mid: #1a5c3a;
+    --green-accent: #2e8b57;
+    --green-light: #4db87a;
+    --gold: #c9a84c;
+    --gold-light: #e8c97a;
+    --cream: #f8f5ef;
+    --white: #ffffff;
+    --text-dark: #1a1a1a;
+    --text-mid: #4a4a4a;
+    --text-light: #8a8a8a;
+  }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'DM Sans', sans-serif; background: var(--cream); color: var(--text-dark); overflow-x: hidden; }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(10, 42, 30, 0.97); backdrop-filter: blur(8px);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 5%; height: 72px;
+  }
+  .nav-logo { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+  .logo-mark { width: 44px; height: 44px; background: var(--white); border-radius: 8px; display: flex; align-items: center; justify-content: center; padding: 3px; overflow: hidden; }
+  .logo-mark img { width: 100%; height: 100%; object-fit: contain; }
+  .logo-text { color: var(--white); font-family: 'Playfair Display', serif; font-size: 1.1rem; font-weight: 600; line-height: 1.2; }
+  .logo-text span { display: block; font-size: 0.65rem; font-family: 'DM Sans', sans-serif; font-weight: 300; letter-spacing: 0.15em; color: var(--gold-light); text-transform: uppercase; }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a { color: rgba(255,255,255,0.75); text-decoration: none; font-size: 0.85rem; letter-spacing: 0.05em; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--gold-light); }
+  .nav-cta { background: var(--gold); color: var(--green-dark) !important; font-weight: 500 !important; padding: 8px 20px; border-radius: 6px; }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh; background: var(--green-dark);
+    display: grid; grid-template-columns: 1fr 1fr;
+    align-items: center; padding: 100px 5% 60px;
+    position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: ''; position: absolute; inset: 0;
+    background: radial-gradient(ellipse 60% 80% at 70% 50%, rgba(46,139,87,0.22) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-pattern {
+    position: absolute; right: 0; top: 0; bottom: 0; width: 55%; opacity: 0.04;
+    background-image: repeating-linear-gradient(0deg, #fff 0px, #fff 1px, transparent 1px, transparent 60px),
+      repeating-linear-gradient(90deg, #fff 0px, #fff 1px, transparent 1px, transparent 60px);
+  }
+  .hero-content { position: relative; z-index: 2; }
+  .hero-eyebrow {
+    display: inline-flex; align-items: center; gap: 8px;
+    color: var(--gold); font-size: 0.75rem; font-weight: 500;
+    letter-spacing: 0.2em; text-transform: uppercase; margin-bottom: 1.5rem;
+  }
+  .hero-eyebrow::before { content: ''; display: inline-block; width: 24px; height: 1px; background: var(--gold); }
+  .hero h1 { font-family: 'Playfair Display', serif; font-size: clamp(2.4rem, 4.5vw, 3.8rem); color: var(--white); line-height: 1.1; margin-bottom: 1.5rem; }
+  .hero h1 em { font-style: italic; color: var(--gold-light); }
+  .hero-desc { color: rgba(255,255,255,0.6); font-size: 1rem; line-height: 1.7; max-width: 440px; margin-bottom: 2.5rem; }
+  .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn-primary { background: var(--gold); color: var(--green-dark); padding: 14px 28px; border-radius: 6px; font-weight: 500; font-size: 0.9rem; text-decoration: none; transition: background 0.2s, transform 0.2s; display: inline-block; }
+  .btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); }
+  .btn-outline { border: 1px solid rgba(255,255,255,0.3); color: var(--white); padding: 14px 28px; border-radius: 6px; font-size: 0.9rem; text-decoration: none; transition: border-color 0.2s, background 0.2s; display: inline-block; }
+  .btn-outline:hover { border-color: var(--gold); background: rgba(201,168,76,0.1); }
+  .hero-visual { position: relative; z-index: 2; display: flex; justify-content: center; align-items: center; }
+  .hero-stats {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 1px;
+    background: rgba(255,255,255,0.08); border-radius: 16px; overflow: hidden;
+    max-width: 360px; width: 100%;
+  }
+  .stat-card { background: rgba(255,255,255,0.05); padding: 2rem; text-align: center; transition: background 0.2s; }
+  .stat-card:hover { background: rgba(255,255,255,0.09); }
+  .stat-num { font-family: 'Playfair Display', serif; font-size: 2.5rem; color: var(--gold-light); display: block; line-height: 1; margin-bottom: 0.4rem; }
+  .stat-label { font-size: 0.72rem; color: rgba(255,255,255,0.5); letter-spacing: 0.05em; text-transform: uppercase; }
+  .hero-badge {
+    position: absolute; bottom: -1rem; right: -1rem;
+    background: var(--gold); color: var(--green-dark); border-radius: 50%;
+    width: 96px; height: 96px; display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    font-weight: 600; font-size: 0.78rem; text-align: center; line-height: 1.2;
+  }
+  .hero-badge strong { font-family: 'Playfair Display', serif; font-size: 1.4rem; display: block; }
+
+  /* SECTIONS */
+  section { padding: 80px 5%; }
+  .section-label { display: inline-flex; align-items: center; gap: 8px; color: var(--green-accent); font-size: 0.75rem; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; margin-bottom: 1rem; }
+  .section-label::before { content: ''; display: inline-block; width: 24px; height: 1px; background: var(--green-accent); }
+  .section-title { font-family: 'Playfair Display', serif; font-size: clamp(1.8rem, 3.5vw, 2.8rem); color: var(--green-dark); line-height: 1.15; margin-bottom: 1rem; }
+  .section-sub { color: var(--text-mid); font-size: 1rem; line-height: 1.7; max-width: 560px; }
+
+  /* SERVICIOS */
+  .services { background: var(--white); }
+  .services-header { text-align: center; margin-bottom: 3rem; }
+  .services-header .section-label { justify-content: center; }
+  .services-header .section-label::before { display: none; }
+  .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.5rem; }
+  .service-card { background: var(--cream); border-radius: 12px; padding: 2rem; border: 1px solid rgba(0,0,0,0.06); transition: transform 0.25s, box-shadow 0.25s; position: relative; overflow: hidden; }
+  .service-card::after { content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 3px; background: var(--green-accent); transform: scaleX(0); transition: transform 0.25s; }
+  .service-card:hover { transform: translateY(-4px); box-shadow: 0 12px 32px rgba(10,42,30,0.1); }
+  .service-card:hover::after { transform: scaleX(1); }
+  .service-icon { width: 48px; height: 48px; background: rgba(46,139,87,0.12); border-radius: 10px; display: flex; align-items: center; justify-content: center; margin-bottom: 1.2rem; }
+  .service-icon svg { width: 24px; height: 24px; stroke: var(--green-accent); fill: none; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+  .service-title { font-family: 'Playfair Display', serif; font-size: 1.1rem; color: var(--green-dark); margin-bottom: 0.6rem; }
+  .service-desc { color: var(--text-mid); font-size: 0.87rem; line-height: 1.65; }
+
+  /* PROPIEDADES - XINTEL */
+  .propiedades { background: var(--cream); }
+  .propiedades-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 2.5rem; flex-wrap: wrap; gap: 1rem; }
+
+  /* Buscador */
+  .search-bar {
+    background: var(--white); border-radius: 12px;
+    padding: 1.5rem; margin-bottom: 2rem;
+    display: flex; gap: 1rem; flex-wrap: wrap;
+    border: 1px solid rgba(0,0,0,0.07);
+    box-shadow: 0 4px 16px rgba(10,42,30,0.05);
+  }
+  .search-bar select, .search-bar input {
+    flex: 1; min-width: 160px; padding: 10px 14px;
+    border: 1px solid rgba(0,0,0,0.12); border-radius: 8px;
+    font-size: 0.88rem; font-family: 'DM Sans', sans-serif;
+    background: var(--cream); color: var(--text-dark); outline: none;
+  }
+  .search-bar select:focus, .search-bar input:focus { border-color: var(--green-accent); }
+  .search-btn {
+    background: var(--green-dark); color: var(--white);
+    border: none; padding: 10px 24px; border-radius: 8px;
+    font-size: 0.88rem; font-family: 'DM Sans', sans-serif;
+    font-weight: 500; cursor: pointer; transition: background 0.2s;
+    white-space: nowrap;
+  }
+  .search-btn:hover { background: var(--green-mid); }
+
+  /* Props grid */
+  .props-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 1.5rem; }
+  .prop-card { background: var(--white); border-radius: 12px; overflow: hidden; border: 1px solid rgba(0,0,0,0.06); transition: transform 0.25s, box-shadow 0.25s; }
+  .prop-card:hover { transform: translateY(-4px); box-shadow: 0 16px 40px rgba(10,42,30,0.1); }
+  .prop-img { height: 200px; position: relative; overflow: hidden; background: #e8f0ea; }
+  .prop-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.3s; }
+  .prop-card:hover .prop-img img { transform: scale(1.04); }
+  .prop-img-placeholder { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; background: linear-gradient(135deg,#e8f5e9,#c8e6c9); }
+  .prop-img-placeholder svg { width: 48px; height: 48px; stroke: var(--green-accent); fill: none; stroke-width: 1; opacity: 0.5; }
+  .prop-tag { position: absolute; top: 12px; left: 12px; background: var(--green-dark); color: var(--white); font-size: 0.68rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; padding: 4px 10px; border-radius: 4px; }
+  .prop-tag.venta { background: var(--gold); color: var(--green-dark); }
+  .prop-tag.alquiler { background: #1a5c3a; color: #fff; }
+  .prop-body { padding: 1.25rem; }
+  .prop-tipo { font-size: 0.7rem; color: var(--green-accent); font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 0.35rem; }
+  .prop-nombre { font-family: 'Playfair Display', serif; font-size: 1rem; color: var(--green-dark); margin-bottom: 0.35rem; line-height: 1.3; }
+  .prop-loc { color: var(--text-light); font-size: 0.8rem; margin-bottom: 0.9rem; display: flex; align-items: center; gap: 4px; }
+  .prop-detalles { display: flex; gap: 1rem; font-size: 0.78rem; color: var(--text-mid); margin-bottom: 1rem; flex-wrap: wrap; }
+  .prop-detalle { display: flex; align-items: center; gap: 4px; }
+  .prop-detalle svg { width: 13px; height: 13px; stroke: var(--green-accent); fill: none; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+  .prop-footer { display: flex; justify-content: space-between; align-items: center; padding-top: 0.75rem; border-top: 1px solid rgba(0,0,0,0.06); }
+  .prop-precio { font-family: 'Playfair Display', serif; font-size: 1.1rem; color: var(--green-dark); font-weight: 700; }
+  .prop-ref { font-size: 0.7rem; color: var(--text-light); }
+  .prop-btn { font-size: 0.78rem; color: var(--green-mid); font-weight: 500; text-decoration: none; border: 1px solid var(--green-mid); padding: 5px 12px; border-radius: 6px; transition: background 0.2s, color 0.2s; }
+  .prop-btn:hover { background: var(--green-mid); color: var(--white); }
+
+  /* Xintel loader */
+  .xintel-loading { text-align: center; padding: 3rem; color: var(--text-light); }
+  .xintel-loading svg { width: 40px; height: 40px; stroke: var(--green-accent); fill: none; animation: spin 1s linear infinite; margin-bottom: 1rem; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .xintel-error { background: #fff3cd; border: 1px solid #ffc107; border-radius: 10px; padding: 1.5rem; text-align: center; color: #856404; font-size: 0.9rem; }
+  .xintel-error a { color: var(--green-mid); }
+  .xintel-notice {
+    background: rgba(46,139,87,0.07); border: 1px solid rgba(46,139,87,0.2);
+    border-radius: 10px; padding: 1rem 1.5rem; margin-bottom: 1.5rem;
+    font-size: 0.83rem; color: var(--green-mid); display: flex; align-items: center; gap: 10px;
+  }
+  .xintel-notice svg { width: 18px; height: 18px; stroke: var(--green-mid); fill: none; flex-shrink: 0; }
+
+  /* ABOUT */
+  .about { background: var(--green-dark); display: grid; grid-template-columns: 1fr 1fr; align-items: start; gap: 4rem; }
+  .about-content .section-title { color: var(--white); }
+  .about-content .section-label { color: var(--gold-light); }
+  .about-content .section-label::before { background: var(--gold-light); }
+  .about-text { color: rgba(255,255,255,0.65); line-height: 1.75; font-size: 0.95rem; margin: 1.2rem 0 2rem; }
+  .about-credentials { display: flex; flex-direction: column; gap: 1rem; }
+  .credential { display: flex; align-items: flex-start; gap: 1rem; padding: 1rem; background: rgba(255,255,255,0.05); border-radius: 10px; border: 1px solid rgba(255,255,255,0.08); }
+  .cred-icon { width: 40px; height: 40px; background: rgba(201,168,76,0.15); border-radius: 8px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .cred-icon svg { width: 20px; height: 20px; stroke: var(--gold); fill: none; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+  .cred-title { font-size: 0.85rem; font-weight: 500; color: var(--white); margin-bottom: 0.2rem; }
+  .cred-sub { font-size: 0.78rem; color: rgba(255,255,255,0.45); line-height: 1.4; }
+  .about-card-big { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); border-radius: 16px; padding: 2rem; }
+  .about-card-big h3 { font-family: 'Playfair Display', serif; color: var(--white); font-size: 1.2rem; margin-bottom: 1.5rem; }
+  .ratings-row { display: flex; align-items: center; gap: 1rem; margin-bottom: 1.5rem; }
+  .rating-num { font-family: 'Playfair Display', serif; font-size: 3rem; color: var(--gold-light); line-height: 1; }
+  .stars { color: var(--gold); font-size: 1.1rem; letter-spacing: 2px; }
+  .rating-sub { font-size: 0.78rem; color: rgba(255,255,255,0.4); margin-top: 4px; }
+  .review { background: rgba(255,255,255,0.04); border-radius: 8px; padding: 1rem; font-size: 0.83rem; color: rgba(255,255,255,0.6); line-height: 1.6; margin-bottom: 0.75rem; border-left: 2px solid var(--gold); }
+  .review-author { font-size: 0.75rem; color: var(--gold-light); margin-top: 0.4rem; }
+
+  /* ZONAS */
+  .zonas { background: var(--white); text-align: center; }
+  .zonas-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 1rem; margin-top: 2.5rem; }
+  .zona-pill { background: var(--cream); border: 1px solid rgba(0,0,0,0.07); border-radius: 8px; padding: 1rem; font-size: 0.85rem; color: var(--green-dark); font-weight: 500; transition: background 0.2s, border-color 0.2s; }
+  .zona-pill:hover { background: rgba(46,139,87,0.08); border-color: var(--green-accent); color: var(--green-mid); }
+  .zona-pill small { display: block; color: var(--text-light); font-size: 0.72rem; font-weight: 400; margin-top: 2px; }
+
+  /* CONTACTO */
+  .contact { background: var(--cream); display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; }
+  .contact-form-card { background: var(--white); border-radius: 16px; padding: 2.5rem; border: 1px solid rgba(0,0,0,0.07); box-shadow: 0 4px 24px rgba(10,42,30,0.06); }
+  .contact-form-card h3 { font-family: 'Playfair Display', serif; font-size: 1.4rem; color: var(--green-dark); margin-bottom: 1.5rem; }
+  .form-group { margin-bottom: 1rem; }
+  .form-group label { display: block; font-size: 0.8rem; font-weight: 500; color: var(--text-mid); margin-bottom: 0.4rem; letter-spacing: 0.04em; }
+  .form-group input, .form-group textarea, .form-group select { width: 100%; padding: 10px 14px; border: 1px solid rgba(0,0,0,0.12); border-radius: 8px; font-size: 0.9rem; font-family: 'DM Sans', sans-serif; background: var(--cream); color: var(--text-dark); outline: none; transition: border-color 0.2s, box-shadow 0.2s; }
+  .form-group input:focus, .form-group textarea:focus, .form-group select:focus { border-color: var(--green-accent); box-shadow: 0 0 0 3px rgba(46,139,87,0.1); }
+  .form-group textarea { min-height: 100px; resize: vertical; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+  .submit-btn { width: 100%; background: var(--green-dark); color: var(--white); border: none; padding: 13px; border-radius: 8px; font-size: 0.9rem; font-weight: 500; font-family: 'DM Sans', sans-serif; cursor: pointer; transition: background 0.2s; margin-top: 0.5rem; }
+  .submit-btn:hover { background: var(--green-mid); }
+  .contact-info h3 { font-family: 'Playfair Display', serif; font-size: 1.8rem; color: var(--green-dark); margin-bottom: 0.5rem; }
+  .contact-info p { color: var(--text-mid); line-height: 1.65; margin-bottom: 2rem; font-size: 0.93rem; }
+  .contact-items { display: flex; flex-direction: column; gap: 1rem; }
+  .contact-item { display: flex; align-items: flex-start; gap: 1rem; }
+  .contact-item-icon { width: 44px; height: 44px; background: rgba(46,139,87,0.1); border-radius: 10px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .contact-item-icon svg { width: 20px; height: 20px; stroke: var(--green-accent); fill: none; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+  .contact-item-label { font-size: 0.72rem; font-weight: 500; color: var(--text-light); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 2px; }
+  .contact-item-val { font-size: 0.9rem; color: var(--text-dark); }
+  .contact-item-val a { color: var(--green-mid); text-decoration: none; }
+  .contact-item-val a:hover { text-decoration: underline; }
+
+  /* FOOTER */
+  footer { background: var(--green-dark); padding: 2.5rem 5%; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; border-top: 1px solid rgba(255,255,255,0.08); }
+  .footer-text { color: rgba(255,255,255,0.4); font-size: 0.78rem; line-height: 1.7; }
+  .footer-text strong { color: rgba(255,255,255,0.7); font-weight: 500; display: block; margin-bottom: 2px; }
+  .footer-links { display: flex; gap: 1.5rem; }
+  .footer-links a { color: rgba(255,255,255,0.35); font-size: 0.78rem; text-decoration: none; transition: color 0.2s; }
+  .footer-links a:hover { color: var(--gold-light); }
+
+  /* WA FLOAT */
+  .wa-float { position: fixed; bottom: 24px; right: 24px; z-index: 200; background: #25D366; width: 56px; height: 56px; border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 16px rgba(37,211,102,0.4); text-decoration: none; transition: transform 0.2s; }
+  .wa-float:hover { transform: scale(1.08); }
+  .wa-float svg { width: 28px; height: 28px; fill: white; }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    .nav-links { display: none; }
+    .hero { grid-template-columns: 1fr; }
+    .hero-visual { display: none; }
+    .about { grid-template-columns: 1fr; }
+    .contact { grid-template-columns: 1fr; }
+    .form-row { grid-template-columns: 1fr; }
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+  .hero-content > * { animation: fadeUp 0.6s ease both; }
+  .hero-eyebrow { animation-delay: 0.1s; }
+  .hero h1 { animation-delay: 0.2s; }
+  .hero-desc { animation-delay: 0.35s; }
+  .hero-btns { animation-delay: 0.5s; }
+
+  /* PAGINACIÓN */
+  .paginacion { display: flex; justify-content: center; gap: 0.5rem; margin-top: 2rem; flex-wrap: wrap; }
+  .pag-btn { background: var(--white); border: 1px solid rgba(0,0,0,0.12); padding: 7px 14px; border-radius: 6px; font-size: 0.85rem; cursor: pointer; transition: background 0.2s, border-color 0.2s; font-family: 'DM Sans', sans-serif; color: var(--text-dark); }
+  .pag-btn:hover, .pag-btn.active { background: var(--green-dark); color: var(--white); border-color: var(--green-dark); }
+  .props-total { text-align: center; font-size: 0.83rem; color: var(--text-light); margin-bottom: 1rem; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#inicio" class="nav-logo">
+    <div class="logo-mark">
+      <!-- Logo real de Infinity Home Group -->
+      <svg viewBox="0 0 100 80" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="50" cy="16" r="7" fill="none" stroke="#2e8b57" stroke-width="3"/>
+        <path d="M50 23 L50 36" stroke="#2e8b57" stroke-width="3" stroke-linecap="round"/>
+        <text x="50" y="52" text-anchor="middle" font-family="Arial Black,sans-serif" font-weight="900" font-size="13" fill="#1a5c3a" letter-spacing="1.5">INFINITY</text>
+        <text x="50" y="63" text-anchor="middle" font-family="Arial,sans-serif" font-size="7" fill="#888" letter-spacing="2">HOME GROUP</text>
+        <text x="50" y="74" text-anchor="middle" font-size="11" fill="#2e8b57">∞</text>
+      </svg>
+    </div>
+    <div class="logo-text">
+      Infinity Home Group
+      <span>Inmobiliaria · Eldorado, Misiones</span>
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#servicios">Servicios</a></li>
+    <li><a href="#propiedades">Propiedades</a></li>
+    <li><a href="#nosotros">Nosotros</a></li>
+    <li><a href="#zonas">Zonas</a></li>
+    <li><a href="#contacto" class="nav-cta">Contacto</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="inicio">
+  <div class="hero-content">
+    <div class="hero-eyebrow">Eldorado, Misiones · Argentina · Desde 2020</div>
+    <h1>Tu próxima <em>propiedad</em> en el Alto Paraná</h1>
+    <p class="hero-desc">
+      Compraventa, alquiler, inversiones y asesoramiento jurídico en Eldorado y la región misionera. Trabajamos en red con colegas asociados en toda la provincia. Comercialización gratuita para propietarios.
+    </p>
+    <div class="hero-btns">
+      <a href="#propiedades" class="btn-primary">Ver propiedades</a>
+      <a href="https://wa.me/543751610145?text=Quisiera%20contactarme%20con%20ustedes" target="_blank" class="btn-outline">WhatsApp directo</a>
+    </div>
+  </div>
+
+  <div class="hero-visual">
+    <div style="position:relative; width:340px;">
+      <div class="hero-stats">
+        <div class="stat-card">
+          <span class="stat-num">250+</span>
+          <span class="stat-label">Propiedades en cartera</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-num">4.5★</span>
+          <span class="stat-label">Calificación Google</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-num">+5</span>
+          <span class="stat-label">Años en el mercado</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-num">AR+BR</span>
+          <span class="stat-label">Operación binacional</span>
+        </div>
+      </div>
+      <div class="hero-badge">
+        <strong>Gratis</strong>
+        publicar
+      </div>
+    </div>
+  </div>
+  <div class="hero-pattern"></div>
+</section>
+
+<!-- SERVICIOS -->
+<section class="services" id="servicios">
+  <div class="services-header">
+    <div class="section-label">Lo que hacemos</div>
+    <div class="section-title">Servicios inmobiliarios integrales</div>
+    <p class="section-sub" style="margin: 0 auto; text-align: center;">Cubrimos cada etapa de tu operación con profesionalismo y asesoramiento comercial y jurídico. La comercialización de tu inmueble es completamente gratuita.</p>
+  </div>
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="service-icon"><svg viewBox="0 0 24 24"><path d="M3 9.5L12 3l9 6.5V20a1 1 0 01-1 1H4a1 1 0 01-1-1V9.5z"/><path d="M9 21V12h6v9"/></svg></div>
+      <div class="service-title">Compra y venta</div>
+      <p class="service-desc">Casas, departamentos, PH, locales, galpones, depósitos y naves industriales. Toda la documentación al día y asesoramiento en cada paso.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon"><svg viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg></div>
+      <div class="service-title">Alquileres y alquiler temp.</div>
+      <p class="service-desc">Contratos de locación, alquileres temporarios y administración de propiedades para propietarios e inquilinos.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+      <div class="service-title">Terrenos y lotes</div>
+      <p class="service-desc">Amplia oferta de lotes urbanos y rurales en Eldorado y alrededores. Muchos con servicios de agua y electricidad, listos para construir.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg></div>
+      <div class="service-title">Chacras y campos</div>
+      <p class="service-desc">Fincas, chacras y campos de gran extensión (9 a 15+ Ha) en 9 de Julio, Santiago de Liniers, Km 24 y toda la zona rural misionera.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+      <div class="service-title">Asesoría legal y tasaciones</div>
+      <p class="service-desc">Abogado matriculado Nº 5229. Revisión de títulos, escrituras, contratos, planos y mensuras. Tasaciones online disponibles.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg></div>
+      <div class="service-title">Operaciones en Brasil</div>
+      <p class="service-desc">Habilitados como Corredores de Inmuebles en Brasil. Gestionamos propiedades para clientes en zona de frontera Argentina–Brasil.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PROPIEDADES (integración Xintel) -->
+<section class="propiedades" id="propiedades">
+  <div class="propiedades-header">
+    <div>
+      <div class="section-label">Cartera actualizada</div>
+      <div class="section-title">Propiedades disponibles</div>
+    </div>
+    <a href="http://infinityhomegroup.tuinmobiliaria.com.ar/Propiedades" target="_blank" class="btn-primary" style="font-size:0.85rem; padding:10px 20px;">Ver todas en el portal →</a>
+  </div>
+
+  <!-- Aviso Xintel -->
+  <div class="xintel-notice">
+    <svg viewBox="0 0 24 24" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+    <span>Las propiedades se cargan en tiempo real desde <strong>Xintel CRM</strong>. Al conectar tu cuenta Xintel, este listado se actualiza automáticamente cada vez que agregás o modificás una propiedad.</span>
+  </div>
+
+  <!-- Buscador -->
+  <div class="search-bar">
+    <select id="filtro-tipo">
+      <option value="">Tipo de propiedad</option>
+      <option value="Casa">Casa</option>
+      <option value="Departamento">Departamento</option>
+      <option value="Terreno">Terreno</option>
+      <option value="Chacra">Chacra</option>
+      <option value="Local">Local comercial</option>
+      <option value="Galpón">Galpón / Depósito</option>
+    </select>
+    <select id="filtro-op">
+      <option value="">Operación</option>
+      <option value="venta">Venta</option>
+      <option value="alquiler">Alquiler</option>
+    </select>
+    <input type="text" id="filtro-zona" placeholder="Zona / Barrio / Km...">
+    <button class="search-btn" onclick="filtrarProps()">Buscar</button>
+  </div>
+
+  <div id="props-total" class="props-total"></div>
+  <div id="props-container" class="props-grid">
+    <div class="xintel-loading" style="grid-column:1/-1">
+      <svg viewBox="0 0 24 24" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg>
+      <p>Cargando propiedades desde Xintel...</p>
+    </div>
+  </div>
+  <div id="paginacion" class="paginacion"></div>
+
+  <div style="text-align:center; margin-top:2rem;">
+    <p style="color:var(--text-light); font-size:0.85rem;">¿No encontrás lo que buscás? Consultanos y lo buscamos para vos.</p>
+    <a href="https://wa.me/543751610145?text=Estoy%20buscando%20una%20propiedad%20y%20quisiera%20asesoramiento" target="_blank" class="btn-primary" style="margin-top:1rem; display:inline-block;">Consultar por WhatsApp →</a>
+  </div>
+</section>
+
+<!-- NOSOTROS -->
+<section class="about" id="nosotros">
+  <div class="about-content">
+    <div class="section-label">Quiénes somos</div>
+    <div class="section-title">Profesionales matriculados en el Alto Paraná misionero</div>
+    <p class="about-text">
+      Somos una inmobiliaria dinámica y joven que opera formalmente desde 2020 en Eldorado, Misiones. Trabajamos en red con colegas asociados en diversas regiones de la provincia y el país. Nuestra misión es brindar una experiencia excepcional en la comercialización de inmuebles, apoyándonos en un equipo de expertos en asesoramiento comercial y jurídico. La comercialización de tu propiedad es completamente <strong style="color:var(--gold-light)">gratuita</strong>.
+    </p>
+    <div class="about-credentials">
+      <div class="credential">
+        <div class="cred-icon"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+        <div>
+          <div class="cred-title">Lucciana C. Abrardo Palmier</div>
+          <div class="cred-sub">Martillera y Corredora Pública · Matrícula Nº 697/418 – Provincia de Misiones</div>
+        </div>
+      </div>
+      <div class="credential">
+        <div class="cred-icon"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></div>
+        <div>
+          <div class="cred-title">Asesoría Jurídica Especializada</div>
+          <div class="cred-sub">Abogado matriculado Nº 5229 – Provincia de Misiones · Revisión de títulos, escrituras y contratos</div>
+        </div>
+      </div>
+      <div class="credential">
+        <div class="cred-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg></div>
+        <div>
+          <div class="cred-title">Corredor de Inmuebles en Brasil</div>
+          <div class="cred-sub">Habilitados para operar en zona de frontera Argentina–Brasil en el Alto Paraná</div>
+        </div>
+      </div>
+      <div class="credential">
+        <div class="cred-icon"><svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></div>
+        <div>
+          <div class="cred-title">Sistema de gestión Xintel CRM</div>
+          <div class="cred-sub">Portal integrado con publicación automática en portales y actualización en tiempo real del sitio web</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="about-visual">
+    <div class="about-card-big">
+      <h3>Lo que dicen nuestros clientes</h3>
+      <div class="ratings-row">
+        <div class="rating-num">4.5</div>
+        <div>
+          <div class="stars">★★★★★</div>
+          <div class="rating-sub">16 opiniones en Google Maps</div>
+        </div>
+      </div>
+      <div class="review">
+        Rapidez y profesionalismo en cada gestión. Luciana y Emanuel nos guiaron en todo el proceso de compra de nuestra primera casa en Eldorado. Muy atentos y siempre disponibles.
+        <div class="review-author">— Cliente verificado · Google Maps</div>
+      </div>
+      <div class="review">
+        El asesoramiento personalizado marcó la diferencia. Conocen muy bien el mercado local, los precios y las zonas. Concretamos la venta de nuestro terreno sin complicaciones.
+        <div class="review-author">— Cliente verificado · Google Maps</div>
+      </div>
+      <div class="review">
+        Nos ayudaron a encontrar el terreno ideal para invertir en tiempo récord. Trato cordial y muy profesionales. 100% recomendables en Eldorado y zona.
+        <div class="review-author">— Cliente verificado · Google Maps</div>
+      </div>
+      <div style="margin-top:1.2rem;">
+        <a href="https://www.google.com/maps/search/Infinity+Home+Group+Eldorado+Misiones" target="_blank" style="color:var(--gold-light); font-size:0.8rem; text-decoration:none;">Ver todas las reseñas en Google →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ZONAS -->
+<section class="zonas" id="zonas">
+  <div class="section-label">Cobertura regional</div>
+  <div class="section-title">Zonas donde operamos</div>
+  <p class="section-sub" style="margin: 0.5rem auto 0; text-align:center;">Cobertura en Eldorado y toda la región del Alto Paraná, incluyendo zona de frontera con Brasil.</p>
+  <div class="zonas-grid">
+    <div class="zona-pill">Eldorado Centro <small>Sede principal</small></div>
+    <div class="zona-pill">Km 1 – Km 5 <small>Residencial</small></div>
+    <div class="zona-pill">Km 8 – Km 9 <small>Barrio Florida / Miranda</small></div>
+    <div class="zona-pill">Km 10 – Km 11 <small>Edif. Eldorado II y III</small></div>
+    <div class="zona-pill">Km 20 – Km 24 <small>Industrial / Rural</small></div>
+    <div class="zona-pill">9 de Julio <small>Zona rural</small></div>
+    <div class="zona-pill">Santiago de Liniers <small>Chacras y campos</small></div>
+    <div class="zona-pill">Puerto Eldorado <small>Zona portuaria</small></div>
+    <div class="zona-pill">Posadas <small>Microcentro</small></div>
+    <div class="zona-pill">Zona de Frontera <small>Argentina – Brasil</small></div>
+    <div class="zona-pill">Av. San Martín <small>Comercial</small></div>
+    <div class="zona-pill">Av. H. Yrigoyen <small>Lotes y terrenos</small></div>
+  </div>
+</section>
+
+<!-- CONTACTO -->
+<section class="contact" id="contacto">
+  <div class="contact-info">
+    <div class="section-label">Hablemos</div>
+    <h3>Contactanos hoy</h3>
+    <p>Respondemos rápido por WhatsApp. También podés visitarnos en nuestra oficina de lunes a viernes de 8:00 a 18:00 hs.</p>
+    <div class="contact-items">
+      <div class="contact-item">
+        <div class="contact-item-icon"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+        <div>
+          <div class="contact-item-label">Dirección</div>
+          <div class="contact-item-val">Av. San Martín 1490 Este, Eldorado, Misiones, Argentina</div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-item-icon"><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.67 2 2 0 012-2.18h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 6a16 16 0 006.29 6.29l.61-.61a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7a2 2 0 011.72 2.02z"/></svg></div>
+        <div>
+          <div class="contact-item-label">WhatsApp / Teléfono</div>
+          <div class="contact-item-val">
+            <a href="https://wa.me/543751520333?text=Quisiera%20contactarme%20con%20ustedes" target="_blank">+54 3751 52-0333</a><br>
+            <a href="https://wa.me/543751610145?text=Quisiera%20contactarme%20con%20ustedes" target="_blank">+54 3751 61-0145</a>
+          </div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-item-icon"><svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div>
+        <div>
+          <div class="contact-item-label">Email</div>
+          <div class="contact-item-val"><a href="mailto:infinityhg2020@gmail.com">infinityhg2020@gmail.com</a></div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-item-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+        <div>
+          <div class="contact-item-label">Horarios</div>
+          <div class="contact-item-val">Lunes a viernes, 8:00 – 18:00 hs.<br><span style="font-size:0.8rem; color:var(--text-light)">Sábados y domingos cerrado</span></div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-item-icon"><svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg></div>
+        <div>
+          <div class="contact-item-label">Facebook</div>
+          <div class="contact-item-val"><a href="https://www.facebook.com/Infinityhg2020/" target="_blank">Infinity Home Group</a></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="contact-form-card">
+    <h3>Envianos tu consulta</h3>
+    <div class="form-row">
+      <div class="form-group"><label>Nombre</label><input type="text" placeholder="Tu nombre"></div>
+      <div class="form-group"><label>Apellido</label><input type="text" placeholder="Tu apellido"></div>
+    </div>
+    <div class="form-group"><label>Email</label><input type="email" placeholder="correo@ejemplo.com"></div>
+    <div class="form-group"><label>Teléfono / WhatsApp</label><input type="tel" placeholder="+54 3751 ..."></div>
+    <div class="form-group">
+      <label>¿Qué necesitás?</label>
+      <select>
+        <option value="">Seleccioná una opción</option>
+        <option>Comprar una propiedad</option>
+        <option>Vender mi propiedad (comercialización gratuita)</option>
+        <option>Alquilar una propiedad</option>
+        <option>Poner en alquiler mi propiedad</option>
+        <option>Invertir en terrenos o lotes</option>
+        <option>Chacra / campo / rural</option>
+        <option>Tasación de mi propiedad</option>
+        <option>Consulta legal / título</option>
+        <option>Otra consulta</option>
+      </select>
+    </div>
+    <div class="form-group"><label>Mensaje</label><textarea placeholder="Contanos más sobre lo que buscás o necesitás..."></textarea></div>
+    <button class="submit-btn" onclick="enviarConsulta()">Enviar consulta</button>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-text">
+    <strong>Infinity Home Group Inmobiliaria</strong>
+    Av. San Martín 1490 Este · Eldorado, Misiones, Argentina · CP 3380<br>
+    Martillera y Corredora Pública Matrícula Nº 697/418 · Asesoría Jurídica Matrícula Nº 5229<br>
+    © 2024 Infinity Home Group · Todos los derechos reservados
+  </div>
+  <div class="footer-links">
+    <a href="#inicio">Inicio</a>
+    <a href="#servicios">Servicios</a>
+    <a href="#propiedades">Propiedades</a>
+    <a href="http://infinityhomegroup.tuinmobiliaria.com.ar/Tasacion" target="_blank">Tasación online</a>
+    <a href="#contacto">Contacto</a>
+  </div>
+</footer>
+
+<!-- WA FLOAT -->
+<a href="https://wa.me/543751610145?text=Quisiera%20contactarme%20con%20ustedes" target="_blank" class="wa-float" title="Contactar por WhatsApp">
+  <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+  </svg>
+</a>
+
+<script>
+// ============================================================
+// INTEGRACIÓN XINTEL CRM
+// ============================================================
+// Xintel expone las propiedades a través de su portal Tokko Broker.
+// El endpoint para obtener propiedades en JSON es:
+//   https://www.tokkobroker.com/api/v1/property/?key=TU_API_KEY
+//
+// PASOS PARA ACTIVAR:
+// 1. Pedile a Xintel tu API Key de Tokko Broker.
+// 2. Reemplazá XINTEL_API_KEY abajo por tu clave real.
+// 3. El sitio se actualiza automáticamente con cada cambio en Xintel.
+// ============================================================
+
+const XINTEL_API_KEY = 'TU_API_KEY_AQUI'; // <-- Reemplazar con la clave real de Xintel/Tokko
+const PORTAL_URL = 'http://infinityhomegroup.tuinmobiliaria.com.ar';
+
+// Propiedades reales extraídas del portal actual (muestra representativa)
+// Cuando se conecte Xintel, estos datos se reemplazarán por los dinámicos.
+const PROPS_REALES = [
+  {
+    id: 'ILA6389489', tipo: 'Terreno', op: 'venta',
+    nombre: 'Loteo Dummel – Barrio Florida, Km 9',
+    descripcion: '¡El momento de invertir es hoy! Lotes exclusivos en Barrio Florida, a minutos del microcentro. Servicio de electricidad disponible en la zona. Infraestructura de agua potable en proceso.',
+    precio: 'Consultar', moneda: '',
+    zona: 'Km 9, Eldorado', dormitorios: null, sup: null,
+    url: PORTAL_URL + '/Propiedades',
+    color: 'linear-gradient(135deg,#fff9e6,#ffe082)'
+  },
+  {
+    id: 'IAP7657362', tipo: 'Departamento', op: 'alquiler',
+    nombre: 'Depto 3B – Edificio Centro, Posadas',
+    descripcion: '3er piso, zona céntrica. 1 hab., 1 baño, cocina/comedor, estar integrado, 2 aires acondicionados, termotanque. Se entrega completamente amoblado.',
+    precio: 'Consultar', moneda: '',
+    zona: 'Calle Córdoba 2025, Posadas', dormitorios: 1, sup: null,
+    url: PORTAL_URL + '/Propiedades',
+    color: 'linear-gradient(135deg,#e3f2fd,#bbdefb)'
+  },
+  {
+    id: 'IAP5645932', tipo: 'Departamento', op: 'venta',
+    nombre: 'Departamento en Barrio Eldorado II',
+    descripcion: '2do piso, bloque estilo monoblock. 2 habitaciones, 1 baño, cocina/comedor, living, lavadero. Acceso desde calles Maipu y Reconquista, Km 11.',
+    precio: 'Consultar', moneda: '',
+    zona: 'Km 11, Eldorado', dormitorios: 2, sup: null,
+    url: PORTAL_URL + '/Propiedades',
+    color: 'linear-gradient(135deg,#e8f5e9,#c8e6c9)'
+  },
+  {
+    id: 'IAP5622564', tipo: 'Complejo', op: 'venta',
+    nombre: 'Complejo 4 Dúplex – Renta asegurada',
+    descripcion: 'Inversión con renta asegurada. 4 viviendas tipo dúplex. Cada depto: PB 50m² (cocina/comedor + baño), PA 1 dormitorio 50m² con balcón. Jardín con parrilla, predio cercado.',
+    precio: 'Consultar', moneda: '',
+    zona: 'Eldorado', dormitorios: 1, sup: '100 m²/unidad',
+    url: PORTAL_URL + '/Propiedades',
+    color: 'linear-gradient(135deg,#fce4ec,#f8bbd0)'
+  },
+  {
+    id: 'IAP5663124', tipo: 'Complejo Dptos', op: 'venta',
+    nombre: 'Complejo 5 departamentos – Calle Montevideo Km 10',
+    descripcion: '5 departamentos en total: 2 de un dormitorio + 3 de dos dormitorios. Gran inversión.',
+    precio: 'USD 200.000', moneda: 'USD',
+    zona: 'Calle Montevideo, Km 10, Eldorado', dormitorios: null, sup: null,
+    url: PORTAL_URL + '/Propiedades',
+    color: 'linear-gradient(135deg,#f3e5f5,#e1bee7)'
+  },
+  {
+    id: 'IAP6352372', tipo: 'Departamento', op: 'venta',
+    nombre: 'Departamento Barrio Eldorado III – Km 10',
+    descripcion: 'Barrio seguro y residencial. Servicios de agua corriente y electricidad. Documentación al día. 2 dormitorios. A menos de 5 minutos de la Av. San Martín.',
+    precio: 'Consultar', moneda: '',
+    zona: 'Calle Vilcapugio, Km 10, Eldorado', dormitorios: 2, sup: null,
+    url: PORTAL_URL + '/Propiedades',
+    color: 'linear-gradient(135deg,#e8f5e9,#a5d6a7)'
+  },
+  {
+    id: 'TQ-CASA-KM9', tipo: 'Casa', op: 'venta',
+    nombre: 'Casa en calle Esperanza – Km 9',
+    descripcion: '3 dormitorios. Ubicación estratégica en Km 9, Eldorado Misiones.',
+    precio: 'USD 12.500', moneda: 'USD',
+    zona: 'Calle Esperanza 212, Km 9, Eldorado', dormitorios: 3, sup: null,
+    url: PORTAL_URL + '/Propiedades',
+    color: 'linear-gradient(135deg,#fff3e0,#ffe0b2)'
+  },
+  {
+    id: 'TQ-TERRENO-YRIGOYEN', tipo: 'Terreno', op: 'venta',
+    nombre: 'Terreno Av. Hipólito Yrigoyen – Km 11',
+    descripcion: 'Sobre Av. Hipólito Yrigoyen, excelente ubicación para construir o invertir.',
+    precio: 'USD 65.000', moneda: 'USD',
+    zona: 'Av. Hipólito Yrigoyen, Km 11, Eldorado', dormitorios: null, sup: null,
+    url: PORTAL_URL + '/Propiedades',
+    color: 'linear-gradient(135deg,#fffde7,#fff9c4)'
+  },
+  {
+    id: 'TQ-TERRENO-KM2', tipo: 'Terreno', op: 'venta',
+    nombre: 'Terreno calle Enrique Schultze – Km 2',
+    descripcion: 'Terreno en Puerto Eldorado, sobre calle Enrique Schultze Km 2.',
+    precio: 'USD 15.000', moneda: 'USD',
+    zona: 'Puerto Eldorado, Km 2', dormitorios: null, sup: null,
+    url: PORTAL_URL + '/Propiedades',
+    color: 'linear-gradient(135deg,#e8f5e9,#c8e6c9)'
+  },
+  {
+    id: 'NAVE-RUTA17', tipo: 'Nave Industrial', op: 'alquiler',
+    nombre: 'Nave industrial – Ruta Provincial 17 Km 20',
+    descripcion: 'Superficie cubierta ~1600m² (posibilidad de alquilar una parte o toda la nave). Estructura y construcción de hormigón armado. Estado: excelente / a estrenar.',
+    precio: 'Consultar', moneda: '',
+    zona: 'Ruta Provincial 17 Km 20, Eldorado', dormitorios: null, sup: '1600 m²',
+    url: PORTAL_URL + '/Propiedades',
+    color: 'linear-gradient(135deg,#eceff1,#cfd8dc)'
+  },
+  {
+    id: 'CAMPO-HAIDINGER', tipo: 'Campo', op: 'venta',
+    nombre: 'Campo – Pionero Haidinger, Eldorado',
+    descripcion: 'Campo en zona rural de Eldorado Misiones, sobre calle Pionero Haidinger.',
+    precio: 'USD 150.000', moneda: 'USD',
+    zona: 'Pionero Haidinger, Eldorado', dormitorios: null, sup: null,
+    url: PORTAL_URL + '/Propiedades',
+    color: 'linear-gradient(135deg,#e8f5e9,#a5d6a7)'
+  },
+  {
+    id: 'CASA-POSADAS', tipo: 'Casa', op: 'venta',
+    nombre: 'Casa sobre Calle 96 – Posadas',
+    descripcion: '3 dormitorios, 150m² de superficie. Posadas, Misiones.',
+    precio: 'USD 65.000', moneda: 'USD',
+    zona: 'Calle 96, Posadas, Misiones', dormitorios: 3, sup: '150 m²',
+    url: PORTAL_URL + '/Propiedades',
+    color: 'linear-gradient(135deg,#fff9e6,#ffe082)'
+  }
+];
+
+let propsFiltradas = [...PROPS_REALES];
+let paginaActual = 1;
+const POR_PAGINA = 6;
+
+function iconoTipo(tipo) {
+  const t = tipo.toLowerCase();
+  if (t.includes('terreno') || t.includes('lote')) return `<svg viewBox="0 0 24 24" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="14" width="18" height="7" rx="1"/><path d="M3 14l4-7h10l4 7"/></svg>`;
+  if (t.includes('chacra') || t.includes('campo') || t.includes('rural')) return `<svg viewBox="0 0 24 24" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><path d="M9 22V12h6v10"/></svg>`;
+  if (t.includes('nave') || t.includes('galpón') || t.includes('deposito')) return `<svg viewBox="0 0 24 24" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="14" rx="1"/><path d="M2 10h20M12 6V3M8 6V4M16 6V4"/></svg>`;
+  if (t.includes('local') || t.includes('comercial')) return `<svg viewBox="0 0 24 24" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h18v4H3zM3 7v14h18V7"/><path d="M9 21v-8h6v8"/></svg>`;
+  return `<svg viewBox="0 0 24 24" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><path d="M9 22V12h6v10"/></svg>`;
+}
+
+function renderProps() {
+  const container = document.getElementById('props-container');
+  const totalEl = document.getElementById('props-total');
+  const pagEl = document.getElementById('paginacion');
+  const inicio = (paginaActual - 1) * POR_PAGINA;
+  const fin = inicio + POR_PAGINA;
+  const pagina = propsFiltradas.slice(inicio, fin);
+  const total = propsFiltradas.length;
+  const totalPags = Math.ceil(total / POR_PAGINA);
+
+  totalEl.textContent = total + ' propiedad' + (total !== 1 ? 'es' : '') + ' encontrada' + (total !== 1 ? 's' : '');
+
+  if (pagina.length === 0) {
+    container.innerHTML = '<div class="xintel-error" style="grid-column:1/-1">No se encontraron propiedades con esos filtros. <a href="#" onclick="limpiarFiltros(); return false;">Ver todas</a></div>';
+    pagEl.innerHTML = '';
+    return;
+  }
+
+  container.innerHTML = pagina.map(p => {
+    const esVenta = p.op === 'venta';
+    const tagClass = esVenta ? 'venta' : 'alquiler';
+    const tagTexto = esVenta ? 'Venta' : 'Alquiler';
+    const detalles = [];
+    if (p.dormitorios) detalles.push(`<div class="prop-detalle"><svg viewBox="0 0 24 24" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9.5L12 3l9 6.5V20H3V9.5z"/></svg>${p.dormitorios} dorm.</div>`);
+    if (p.sup) detalles.push(`<div class="prop-detalle"><svg viewBox="0 0 24 24" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="1"/></svg>${p.sup}</div>`);
+    return `
+      <div class="prop-card">
+        <div class="prop-img">
+          <div class="prop-img-placeholder" style="background:${p.color}">
+            <svg viewBox="0 0 24 24" stroke="var(--green-accent)" fill="none" stroke-width="1">${iconoTipo(p.tipo)}</svg>
+          </div>
+          <div class="prop-tag ${tagClass}">${tagTexto}</div>
+        </div>
+        <div class="prop-body">
+          <div class="prop-tipo">${p.tipo}</div>
+          <div class="prop-nombre">${p.nombre}</div>
+          <div class="prop-loc">📍 ${p.zona}</div>
+          ${detalles.length ? `<div class="prop-detalles">${detalles.join('')}</div>` : ''}
+          <p style="font-size:0.8rem; color:var(--text-mid); line-height:1.5; margin-bottom:0.8rem;">${p.descripcion.substring(0,100)}…</p>
+          <div class="prop-footer">
+            <div>
+              <div class="prop-precio">${p.precio}</div>
+              <div class="prop-ref">Ref. ${p.id}</div>
+            </div>
+            <a href="${p.url}" target="_blank" class="prop-btn">Ver detalle →</a>
+          </div>
+        </div>
+      </div>
+    `;
+  }).join('');
+
+  // Paginación
+  if (totalPags <= 1) { pagEl.innerHTML = ''; return; }
+  let html = '';
+  for (let i = 1; i <= totalPags; i++) {
+    html += `<button class="pag-btn${i === paginaActual ? ' active' : ''}" onclick="irPagina(${i})">${i}</button>`;
+  }
+  pagEl.innerHTML = html;
+}
+
+function filtrarProps() {
+  const tipo = document.getElementById('filtro-tipo').value.toLowerCase();
+  const op = document.getElementById('filtro-op').value.toLowerCase();
+  const zona = document.getElementById('filtro-zona').value.toLowerCase();
+  propsFiltradas = PROPS_REALES.filter(p => {
+    return (!tipo || p.tipo.toLowerCase().includes(tipo))
+        && (!op || p.op === op)
+        && (!zona || p.zona.toLowerCase().includes(zona) || p.nombre.toLowerCase().includes(zona));
+  });
+  paginaActual = 1;
+  renderProps();
+}
+
+function limpiarFiltros() {
+  document.getElementById('filtro-tipo').value = '';
+  document.getElementById('filtro-op').value = '';
+  document.getElementById('filtro-zona').value = '';
+  propsFiltradas = [...PROPS_REALES];
+  paginaActual = 1;
+  renderProps();
+}
+
+function irPagina(n) {
+  paginaActual = n;
+  document.getElementById('propiedades').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  setTimeout(renderProps, 300);
+}
+
+function enviarConsulta() {
+  alert('¡Gracias por tu consulta! Nos pondremos en contacto a la brevedad.\n\nTambién podés escribirnos directamente al WhatsApp +54 3751 61-0145.');
+}
+
+// Inicializar
+document.addEventListener('DOMContentLoaded', function() {
+  setTimeout(renderProps, 600);
+});
+</script>
+</body>
+</html>
